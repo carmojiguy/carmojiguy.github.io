@@ -3291,9 +3291,9 @@ html.desk #center.pz-on > .nav h1{font:700 18px/1.2 Poppins,sans-serif!important
 }
 #center .pzr .pz-tile .pz-mk-logo{margin:0 0 12px!important}
 /* desktop with the lane list open beside the desk: compact rail + stacked desk */
-html.desk #center.pz-on:has(#centerSheet.on) #centerLanes.center-rail{width:96px!important;max-width:96px!important;padding:16px 8px 0!important;box-sizing:border-box}
-html.desk #center.pz-on:has(#centerSheet.on) #centerLanes .lane-pill{flex-direction:column!important;justify-content:center!important;height:auto!important;min-height:56px!important;padding:8px 4px!important;gap:4px!important;text-align:center}
-html.desk #center.pz-on:has(#centerSheet.on) #centerLanes .lane-pill b{font-size:12px!important;line-height:1.15!important}
+html.desk #center.pz-on:not(.pz-rmin):has(#centerSheet.on) #centerLanes.center-rail{width:96px!important;max-width:96px!important;padding:16px 8px 0!important;box-sizing:border-box}
+html.desk #center.pz-on:not(.pz-rmin):has(#centerSheet.on) #centerLanes .lane-pill{flex-direction:column!important;justify-content:center!important;height:auto!important;min-height:56px!important;padding:8px 4px!important;gap:4px!important;text-align:center}
+html.desk #center.pz-on:not(.pz-rmin):has(#centerSheet.on) #centerLanes .lane-pill b{font-size:12px!important;line-height:1.15!important}
 html.desk #center.pz-on .pzr{container-type:inline-size;container-name:pzdesk}
 @container pzdesk (max-width:900px){
   html.desk .pzr .pz-dhead{flex-wrap:wrap}
@@ -3311,6 +3311,38 @@ html.desk #center.pz-on .pzr{container-type:inline-size;container-name:pzdesk}
 }
 
 html.desk #center.pz-on .pzr .pz-dhead{box-shadow:0 -14px 0 0 var(--qs-canvas,#F7F8FA),var(--sh)}
+/* ===== collapsible desktop rail ===== */
+.pz-rail-toggle{display:none}
+#centerLanes .pz-ricon{display:none}
+html.desk #center.pz-on #centerLanes .pz-rail-toggle{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;margin:0 0 8px;border:1px solid #E2E6EC;border-radius:10px;background:#fff;color:#5C6370;font:500 12.5px Poppins,sans-serif;cursor:pointer;align-self:flex-start;transition:background .15s,color .15s,border-color .15s}
+html.desk #center.pz-on #centerLanes .pz-rail-toggle:hover{background:#EEF2F6;color:#2F5B8A;border-color:#D5DDE7}
+html.desk #center.pz-on #centerLanes .pz-rail-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* collapsed: slim icon strip */
+html.desk #center.pz-on.pz-rmin #centerLanes.center-rail{width:64px!important;max-width:64px!important;min-width:64px!important;padding:20px 10px 0!important;align-items:center;box-sizing:border-box;gap:6px!important}
+html.desk #center.pz-on.pz-rmin #centerLanes .pz-rail-toggle{width:44px;height:36px;padding:0;justify-content:center;align-self:center}
+html.desk #center.pz-on.pz-rmin #centerLanes .pz-rail-toggle span{display:none}
+html.desk #center.pz-on.pz-rmin #centerLanes .lane-pill{position:relative;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;justify-content:center!important;align-items:center!important;flex-direction:row!important;border-radius:12px!important}
+html.desk #center.pz-on.pz-rmin #centerLanes .lane-pill b{display:none!important}
+html.desk #center.pz-on.pz-rmin #centerLanes .pz-ricon{display:flex;align-items:center;justify-content:center;font-style:normal}
+html.desk #center.pz-on.pz-rmin #centerLanes .pz-ricon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html.desk #center.pz-on.pz-rmin #centerLanes .lane-pill span{position:absolute;top:3px;right:2px;min-width:17px!important;height:17px!important;padding:0 4px!important;font:700 9.5px/17px Poppins,sans-serif!important;border-radius:99px;border:2px solid #F7F8FA;box-sizing:content-box}
+html.desk #center.pz-on.pz-rmin #centerLanes .lane-pill.pz-cur span{border-color:#fff}
+html.desk #center.pz-on.pz-rmin #centerLanes .lane-pill.pz-zero span{display:none!important}
+html.desk #center.pz-on.pz-rmin #centerLanes .lane-pill .nag{display:none!important}
+/* hand the freed width to the desk */
+html.desk #center.screen.pz-on.pz-rmin:not(.acq-on){grid-template-columns:64px minmax(0,1fr)!important}
+html.desk #center.screen.pz-on.pz-rmin.ca-on:not(.acq-on){grid-template-columns:minmax(280px,340px) 64px minmax(0,1fr)!important}
+html.desk #center.screen.pz-on.pz-rmin.ca-on.ca-collapsed:not(.acq-on){grid-template-columns:48px 64px minmax(0,1fr)!important}
+html.desk #center.screen.pz-on.pz-rmin:not(.acq-on):has(#centerSheet.on){grid-template-columns:64px minmax(0,1fr) min(368px,40vw)!important}
+html.desk #center.screen.pz-on.pz-rmin.ca-on:not(.acq-on):has(#centerSheet.on){grid-template-columns:minmax(260px,320px) 64px minmax(0,1fr) min(340px,32vw)!important}
+html.desk #center.screen.pz-on.pz-rmin.ca-on.ca-collapsed:not(.acq-on):has(#centerSheet.on){grid-template-columns:48px 64px minmax(0,1fr) min(368px,40vw)!important}
+@media (min-width:1200px){
+  html.desk #center.screen.pz-on.pz-rmin:not(.acq-on):has(#centerSheet.on){grid-template-columns:64px minmax(0,1fr) min(440px,30vw)!important}
+  html.desk #center.screen.pz-on.pz-rmin.ca-on:not(.acq-on):has(#centerSheet.on){grid-template-columns:minmax(280px,340px) 64px minmax(0,1fr) min(400px,26vw)!important}
+  html.desk #center.screen.pz-on.pz-rmin.ca-on.ca-collapsed:not(.acq-on):has(#centerSheet.on){grid-template-columns:48px 64px minmax(0,1fr) min(440px,30vw)!important}
+}
+html.desk #center.pz-on.pz-rmin .pzr{max-width:1240px!important}
+html.desk #center.pz-on.pz-rmin:not(:has(#centerSheet.on)) #centerDetailBody{max-width:1296px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
 </style>
 </head>
 <body class="exit-on">
@@ -17716,6 +17748,7 @@ var I={
   docs:'<svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>',
   hist:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
   appr:'<svg viewBox="0 0 24 24"><path d="m14 4 6 6M12 6l6 6-7 7H5v-6z"/><path d="M4 21h16"/></svg>',
+  rail:'<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/></svg>',
   pdf:'<svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 15.5h5"/></svg>'
 };
 var GM='<span class="pz-gm">G<i>&amp;</i>M</span>';
@@ -17957,10 +17990,34 @@ function paintAcc(it){
     '<div class="pz-acc-body"><div class="pz-acc-inner">'+rows.filter(function(r){return String(r[1]||"").trim()}).map(function(r){return '<div class="pz-irow'+(r[0]==="Condition"||r[0]==="Canada Drives application"?' pz-wide':'')+'"><small>'+e(r[0])+'</small><b>'+e(r[1])+'</b></div>'}).join("")+'</div></div>';
 }
 
+/* ---------- collapsible desktop rail (defaults to collapsed, remembered) ---------- */
+function railMin(){ try{ var v=localStorage.getItem("pz.railCollapsed"); return v===null ? true : v==="1"; }catch(err){ return true; } }
+function applyRail(){
+  var c=$("center"), r=$("centerLanes"); if(!c || !r) return;
+  var min=railMin();
+  c.classList.toggle("pz-rmin", min);
+  var b=$("pzRailToggle");
+  if(!b){
+    b=document.createElement("button"); b.type="button"; b.id="pzRailToggle"; b.className="pz-rail-toggle";
+    b.innerHTML=I.rail+'<span>Collapse</span>';
+    b.addEventListener("click", function(ev){ ev.preventDefault(); ev.stopPropagation(); try{ localStorage.setItem("pz.railCollapsed", railMin()?"0":"1"); }catch(err){} applyRail(); });
+    r.insertBefore(b, r.firstChild);
+  }
+  b.setAttribute("aria-label", min?"Expand sidebar":"Collapse sidebar");
+  b.setAttribute("title", min?"Expand sidebar":"Collapse sidebar");
+  b.setAttribute("aria-expanded", min?"false":"true");
+  [["centerInboxBtn",I.inbox,"centerInboxCount"],["centerOnsiteBtn",I.car,"centerOnsiteCount"],["centerNeedsBtn",I.docs,"centerNeedsCount"],["centerHistoryBtn",I.hist,"centerHistCount"]].forEach(function(x){
+    var p=$(x[0]); if(!p) return;
+    if(!p.querySelector(".pz-ricon")){ var i=document.createElement("i"); i.className="pz-ricon"; i.setAttribute("aria-hidden","true"); i.innerHTML=x[1]; p.insertBefore(i, p.firstChild); }
+    var lb=p.querySelector("b"); if(lb) p.setAttribute("title", String(lb.textContent||"").trim());
+    p.classList.toggle("pz-zero", cnt(x[2])==="0");
+  });
+}
 function cnt(id){ var n=$(id); var t=n?String(n.textContent||"").trim():""; return /^\d+$/.test(t)?t:"0"; }
 function paintTabs(it){
   var host=$("pzTabbar"); if(!host) return;
   var lane=APP.centerLane || (it?centerLaneOf(it):"");
+  try{ applyRail(); }catch(err){}
   [["centerInboxBtn","inbox"],["centerOnsiteBtn","onsite"],["centerNeedsBtn","needsdocs"],["centerHistoryBtn","history"]].forEach(function(r){ var n=$(r[0]); if(n) n.classList.toggle("pz-cur", r[1]===lane); });
   var T=[["home","Home",I.home,""],["inbox","Incoming",I.inbox,cnt("centerInboxCount")],["onsite","On-site",I.car,cnt("centerOnsiteCount")],["needsdocs","Needs docs",I.docs,cnt("centerNeedsCount")],["history","History",I.hist,cnt("centerHistCount")],["appraise","Appraise",I.appr,""]];
   host.innerHTML=T.map(function(t){ return '<button type="button" class="pz-tap'+(t[0]===lane?' pz-on':'')+'" data-pztab="'+t[0]+'">'+t[2]+(t[3]&&t[3]!=="0"?'<i class="pz-tbadge">'+t[3]+'</i>':'')+t[1]+'</button>'; }).join("");
@@ -18104,6 +18161,7 @@ paintCenterDetailEmpty=function(){
 var _closeDetail=typeof closeCenterDetail==="function"?closeCenterDetail:null;
 if(_closeDetail){ closeCenterDetail=function(){ if(PZ.sheet) closeSheet(); return _closeDetail.apply(this, arguments); }; }
 try{ var pzMq=window.matchMedia("(min-width:980px)"); var pzRe=function(){ setTimeout(function(){ try{ if(item() && $("pzRoot")) park(); }catch(err){} }, 0); }; if(pzMq.addEventListener) pzMq.addEventListener("change", pzRe); else if(pzMq.addListener) pzMq.addListener(pzRe); }catch(err){}
+try{ applyRail(); }catch(err){}
 try{ if(APP.screen==="center") paintCenterDetail(); }catch(err){}
 })();
 
