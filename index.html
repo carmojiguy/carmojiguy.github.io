@@ -3198,7 +3198,9 @@ html.desk .pzr .pz-hero-wrap{grid-column:1/-1}
 
 /* ---------- desktop ---------- */
 .pzr .pz-dhead{display:none}
-html.desk #center.pz-on #centerDetailBody{overflow:visible!important;padding:20px 28px 40px!important}
+html.desk #center.pz-on #centerDetailBody{padding:20px 28px 40px!important}
+html.desk #center.pz-on:not(:has(#centerSheet.on)) #centerDetailBody{overflow:visible!important}
+html.desk #center.pz-on:has(#centerSheet.on) .pzr .pz-dhead{top:-14px!important}
 html.desk #center.pz-on .pzr{max-width:1160px!important;margin:0 auto;gap:20px;padding-bottom:12px}
 html.desk #center.pz-on .pzr .pz-main{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:20px!important;align-items:stretch!important}
 html.desk #center.pz-on .pzr .pz-main>*{grid-column:1/-1;min-width:0}
@@ -3288,6 +3290,27 @@ html.desk #center.pz-on > .nav h1{font:700 18px/1.2 Poppins,sans-serif!important
   html.desk #center.pz-on .pzr .pz-hero-title .pz-model{font-size:34px!important}
 }
 #center .pzr .pz-tile .pz-mk-logo{margin:0 0 12px!important}
+/* desktop with the lane list open beside the desk: compact rail + stacked desk */
+html.desk #center.pz-on:has(#centerSheet.on) #centerLanes.center-rail{width:96px!important;max-width:96px!important;padding:16px 8px 0!important;box-sizing:border-box}
+html.desk #center.pz-on:has(#centerSheet.on) #centerLanes .lane-pill{flex-direction:column!important;justify-content:center!important;height:auto!important;min-height:56px!important;padding:8px 4px!important;gap:4px!important;text-align:center}
+html.desk #center.pz-on:has(#centerSheet.on) #centerLanes .lane-pill b{font-size:12px!important;line-height:1.15!important}
+html.desk #center.pz-on .pzr{container-type:inline-size;container-name:pzdesk}
+@container pzdesk (max-width:900px){
+  html.desk .pzr .pz-dhead{flex-wrap:wrap}
+  html.desk .pzr .pz-dh-l{flex:1 1 100%}
+  html.desk .pzr .pz-dh-r{flex:1 1 100%;justify-content:flex-end}
+  html.desk .pzr .pz-dh-r #centerDock{flex:1 1 auto}
+  html.desk #center .pzr .pz-dh-r #centerDock .center-maya{width:auto!important;flex:1 1 auto}
+  html.desk #center.pz-on .pzr .pz-hero{grid-template-columns:1fr!important;grid-template-rows:auto auto auto!important;min-height:0!important}
+  html.desk #center.pz-on .pzr .pz-hero .pz-hero-photo{grid-column:1!important;grid-row:1!important;min-height:0!important;height:360px!important}
+  html.desk #center.pz-on .pzr .pz-hero .pz-specs{grid-column:1!important;grid-row:2!important}
+  html.desk #center.pz-on .pzr .pz-hero .pz-hero-body{grid-column:1!important;grid-row:3!important}
+  html.desk #center.pz-on .pzr .pz-team-card,html.desk #center.pz-on .pzr #pzHist,html.desk #center.pz-on .pzr .pz-notes,html.desk #center.pz-on .pzr .pz-acc{grid-column:1/-1!important}
+  html.desk #center.pz-on .pzr .pz-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html.desk #center.pz-on .pzr .pz-hero-title .pz-model{font-size:32px!important}
+}
+
+html.desk #center.pz-on .pzr .pz-dhead{box-shadow:0 -14px 0 0 var(--qs-canvas,#F7F8FA),var(--sh)}
 </style>
 </head>
 <body class="exit-on">
