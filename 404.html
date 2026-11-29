@@ -3083,6 +3083,68 @@ html:not(.desk) #center.pz-on #acreDesk{display:none!important}
 .pzr .pz-tile .pz-gm{height:56px;margin-bottom:12px}
 .pzr .pz-hero-photo{cursor:pointer}
 #center .pzr .pz-slot.acre-col-market{background:none;border:0;padding:0;box-shadow:none;grid-area:auto;margin-top:6px}
+/* ---- v2: closer to the prototype on phones, wide layout on desktop ---- */
+#center.pz-on #centerDetailBody{top:0!important;bottom:auto!important;inset:auto!important}
+html:not(.desk) #center.pz-on > .nav,html:not(.desk) #center.pz-on #centerLanes{display:none!important}
+html:not(.desk) #center.pz-on{grid-template-rows:minmax(0,1fr)!important}
+html:not(.desk) #center.pz-on #centerDetailBody{grid-row:1!important;padding:12px 14px 0!important}
+#center.pz-on #centerDetailBody{position:relative}
+/* lane dropdown + close sit on the photo like the prototype's glass pills */
+#center.pz-on .center-detail-bar{position:static!important;display:flex;flex-direction:row-reverse;align-items:center;gap:6px;background:none!important;padding:0!important;margin:0!important;width:auto!important;max-width:none!important;box-shadow:none!important;border:0!important}
+#center.pz-on .center-detail-bar .center-close-x{width:30px!important;height:30px!important;min-width:30px!important;border-radius:99px!important;background:rgba(10,20,38,.62)!important;color:#fff!important;border:1px solid rgba(255,255,255,.08)!important;font-size:13px!important;box-shadow:none!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:0!important}
+#center.pz-on .center-detail-bar .lane-dd{background:rgba(10,20,38,.62)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:99px!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:none!important}
+#center.pz-on .center-detail-bar .lane-dd *{color:#fff!important}
+#center.pz-on .center-detail-bar .lane-dd .lane-dd-chip{background:none!important;font-family:Poppins,sans-serif;font-size:11.5px!important;font-weight:500!important;font-style:normal!important;letter-spacing:0!important;text-transform:none!important}
+/* packet + needs banners as prototype cards under the hero */
+.pzr .pz-top #centerPacketPdf{display:grid;grid-template-columns:46px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;background:#fff!important;color:var(--ink)!important;border:1px solid rgba(20,35,60,.05)!important;border-radius:20px!important;box-shadow:var(--sh)!important;padding:14px 16px!important;text-decoration:none;margin:0!important}
+.pzr .pz-top #centerPacketPdf.hide{display:none!important}
+.pzr .pz-top #centerPacketPdf::before{content:"PDF";grid-row:1/3;width:46px;height:46px;border-radius:13px;background:var(--gmred);color:#fff;font:700 12px/46px Poppins,sans-serif;text-align:center;letter-spacing:.04em}
+.pzr .pz-top #centerPacketPdf em{display:none}
+.pzr .pz-top #centerPacketPdf b{font:700 15px/1.2 Poppins,sans-serif;color:var(--navy)!important}
+.pzr .pz-top #centerPacketPdf span{font:400 12px/1.3 Poppins,sans-serif;color:var(--ink2)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pzr .pz-top #centerNeedsBanner{background:#FDF0DC!important;color:#7A4710!important;border:0!important;border-radius:16px!important;padding:12px 14px!important;font-family:Poppins,sans-serif;font-size:13px;margin:0!important;box-shadow:none!important}
+/* finish card holds the existing Ask Maya + Complete controls */
+#center .pzr #centerDock{position:static!important;transform:none!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;width:auto!important;max-width:none!important;box-shadow:none!important;background:none!important;border:0!important;padding:0!important;margin:10px 0 0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;display:flex!important;gap:8px;z-index:auto!important}
+#center .pzr #centerDock.hide{display:none!important}
+#center .pzr #centerDock #centerStageBtn{font-family:Poppins,sans-serif;border-radius:14px!important;min-height:48px}
+/* prototype bottom tab bar (phones) */
+.pzr .pz-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:7px 4px calc(6px + var(--safe-b))}
+.pzr .pz-tabbar button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--ink2);min-width:0;text-align:center}
+.pzr .pz-tabbar svg{width:22px;height:22px;stroke-width:1.6}
+.pzr .pz-tabbar .pz-on{color:var(--gmred);font-weight:600}
+.pzr .pz-tbadge{position:absolute;top:-3px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--gmred);color:#fff;font:700 9.5px/16px Poppins,sans-serif;font-style:normal;text-align:center}
+html:not(.desk) .pzr{padding-bottom:84px}
+html.desk .pzr .pz-tabbar{display:none}
+body.center-gallery-on .pzr .pz-tabbar,body.pz-sheet-on .pzr .pz-tabbar{display:none}
+html:not(.desk) #center.pz-on:has(#centerSheet.on) .pz-tabbar{display:none}
+/* ---- desktop: wide layout of the same design ---- */
+html.desk #center.pz-on #centerDetailBody{padding:18px 28px 28px!important}
+html.desk .pzr{max-width:1180px;gap:18px}
+html.desk .pzr .pz-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+html.desk .pzr .pz-hero,html.desk .pzr .pz-top,html.desk .pzr .pz-tiles,html.desk .pzr .pz-foot{grid-column:1/-1}
+html.desk .pzr .pz-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto 1fr}
+html.desk .pzr .pz-hero .pz-hero-photo{grid-column:1;grid-row:1/3;height:auto;min-height:440px}
+html.desk .pzr .pz-hero .pz-specs{grid-column:2;grid-row:1}
+html.desk .pzr .pz-hero .pz-hero-body{grid-column:2;grid-row:2;padding:16px 18px 18px;display:flex;flex-direction:column;justify-content:center}
+html.desk .pzr .pz-hero-title .pz-model{font-size:36px}
+html.desk .pzr .pz-hero-title .pz-yr{font-size:15px}
+html.desk .pzr .pz-hero-title .pz-trim{font-size:16px}
+html.desk .pzr .pz-hero-title{left:24px;bottom:22px}
+html.desk .pzr .pz-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+html.desk .pzr .pz-top{flex-direction:row}
+html.desk .pzr .pz-top>*{flex:1}
+html.desk .pzr .pz-team-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}
+html.desk .pzr .pz-team-card img{height:100%;aspect-ratio:auto;min-height:200px}
+html.desk .pzr .pz-team-card .pz-big{font-size:30px}
+.pzr .pz-hero-wrap{position:relative}
+.pzr .pz-herobar{position:absolute;top:14px;right:14px;z-index:6}
+.pzr .pz-herobar:empty{display:none}
+html.desk .pzr .pz-herobar{right:calc(42.55% + 14px)}
+html.desk .pzr .pz-hero-wrap{grid-column:1/-1}
+#center .pzr #centerDock .center-maya{display:flex;align-items:center;gap:6px;border:1px solid var(--line)!important;border-radius:14px!important;padding:4px 4px 4px 12px!important;background:#fff!important;min-height:48px}
+#center .pzr #centerDock .center-maya input{border:0!important;outline:none;background:none!important;font:400 14px Poppins,sans-serif;flex:1;min-width:0;box-shadow:none!important}
+#center .pzr #centerDock .center-maya button{height:38px;border-radius:10px!important;padding:0 14px!important;background:var(--soft)!important;border:0!important;font:600 13px Poppins,sans-serif;color:var(--navy)!important}
+#center.pz-on .center-detail-bar #centerDetailClose{width:30px!important;height:30px!important;min-width:30px!important;border-radius:99px!important;background:rgba(10,20,38,.62)!important;color:#fff!important;border:1px solid rgba(255,255,255,.08)!important;font-size:13px!important;box-shadow:none!important;padding:0!important;margin:0!important;order:0!important}
 </style>
 </head>
 <body class="exit-on">
@@ -17481,10 +17543,17 @@ var I={
   mk:'<svg viewBox="0 0 24 24"><path d="M4.5 19h15M7.5 15.5v-4.5M10.8 15.5V8M14.1 15.5V9.5M17.4 15.5V5.5"/></svg>',
   team:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15 14c3 0 6 1.6 6 5"/></svg>',
   x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-  chev:'<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>'
+  chev:'<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
+  home:'<svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg>',
+  inbox:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  car:'<svg viewBox="0 0 24 24"><path d="M5 16V12l2-5h10l2 5v4"/><path d="M3 16h18v2H3z"/></svg>',
+  docs:'<svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>',
+  hist:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+  appr:'<svg viewBox="0 0 24 24"><path d="m14 4 6 6M12 6l6 6-7 7H5v-6z"/><path d="M4 21h16"/></svg>',
+  pdf:'<svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 15.5h5"/></svg>'
 };
 var GM='<span class="pz-gm">G<i>&amp;</i>M</span>';
-var PZ={sheet:"", accOpen:false};
+var PZ={sheet:"", accOpen:null};
 function e(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function num(v){ var s=String(v==null?"":v).replace(/[^0-9.\-]/g,""); if(!s) return NaN; return Number(s); }
 function money(v){ var n=num(v); return isFinite(n)&&n>0 ? "$"+Math.round(n).toLocaleString("en-CA") : ""; }
@@ -17557,17 +17626,19 @@ function ensureRoot(){
   root=document.createElement("div");
   root.className="pzr"; root.id="pzRoot";
   root.innerHTML=
-    '<div class="pz-top" id="pzTop"></div>'+
     '<div class="pz-main pz-own" id="pzMain">'+
-      '<section class="pz-card pz-hero" id="pzHero"></section>'+
+      '<section class="pz-card pz-hero-wrap" id="pzHeroWrap"><div class="pz-herobar" id="pzHeroBar"></div><div class="pz-hero" id="pzHero"></div></section>'+
+      '<div class="pz-top" id="pzTop"></div>'+
       '<section class="pz-tiles" id="pzTiles"></section>'+
       '<button class="pz-card pz-team-card pz-tap" type="button" id="pzTeamCard"></button>'+
       '<section class="pz-card pz-pad" id="pzHist"></section>'+
       '<section class="pz-card pz-pad pz-notes" id="pzNotes"><div class="pz-card-head"><h2>Notes</h2><span id="pzNotesSub">Story and desk notes</span></div></section>'+
       '<section class="pz-card pz-acc" id="pzAcc"></section>'+
+      '<section class="pz-card pz-pad pz-finish" id="pzFinish"><div class="pz-card-head"><h2>Finish appraisal</h2><span>Ask Maya · Complete</span></div></section>'+
       '<p class="pz-foot">Wholesale and retail are separate and are not combined. Blank tiles mean that number is not on the file yet.</p>'+
     '</div>'+
     '<div class="pz-park" id="pzPark"></div>'+
+    '<nav class="pz-tabbar pz-own" id="pzTabbar" aria-label="Appraisal Center"></nav>'+
     '<div class="pz-scrim" id="pzScrim"></div>'+
     '<section class="pz-sheet" id="pzSheet" role="dialog" aria-modal="true" aria-labelledby="pzShTitle">'+
       '<div class="pz-grab"></div>'+
@@ -17581,6 +17652,7 @@ function ensureRoot(){
   $("pzShClose").onclick=closeSheet;
   $("pzShDone").onclick=closeSheet;
   root.addEventListener("click", onClick);
+  $("pzTabbar").addEventListener("click", onTab);
   return root;
 }
 function park(){
@@ -17598,6 +17670,13 @@ function park(){
   }
   var top=$("pzTop");
   ["centerNeedsBanner","centerPacketPdf"].forEach(function(id){ var n=$(id); if(n && top && n.parentNode!==top) top.appendChild(n); });
+  var dock=$("centerDock"), fin=$("pzFinish");
+  if(dock && fin && dock.parentNode!==fin){
+    if(!PZ.dockHome) PZ.dockHome={parent:dock.parentNode, next:dock.nextSibling};
+    fin.appendChild(dock);
+  }
+  var bar=document.querySelector("#centerDetailBody > .center-detail-bar"), hb=$("pzHeroBar");
+  if(bar && hb && bar.parentNode!==hb) hb.appendChild(bar);
   var notes=$("pzNotes");
   ["centerStory","centerNotes"].forEach(function(id){ var n=$(id); if(n && notes && n.parentNode!==notes) notes.appendChild(n); });
 }
@@ -17612,7 +17691,7 @@ function paint(){
   if(center) center.classList.add("pz-on");
   if($("centerDock")) $("centerDock").classList.add("pz-dock");
   park();
-  paintHero(it); paintTiles(it); paintTeam(it); paintHist(it); paintAcc(it);
+  paintHero(it); paintTiles(it); paintTeam(it); paintHist(it); paintAcc(it); paintTabs(it);
   if(PZ.sheet) fillSheet(PZ.sheet, true);
 }
 function paintHero(it){
@@ -17623,7 +17702,6 @@ function paintHero(it){
   var pills=[];
   if(v.test) pills.push("TEST");
   if(it.dealType) pills.push(it.dealType);
-  var ll=laneLbl(it); if(ll) pills.push(ll);
   var media=sh.length ? '<img src="'+e(sh[i].data)+'" alt="'+e(v.name)+'" draggable="false">' : '<div class="pz-ph-empty">'+I.cam+'<span>Photos will land here</span></div>';
   host.innerHTML=
     '<button class="pz-hero-photo" type="button" data-pz="photos" aria-label="Open photos">'+
@@ -17698,9 +17776,33 @@ function paintAcc(it){
     ["Customer",it.customer&&it.customer.name],["Phone",it.customer&&it.customer.phone],["Salesperson",it.salesperson||it.sentBy],["Team",it.deskTeam],["Interest",it.interest&&it.interest!==it.ymmt?it.interest:""],["Lead source",it.leadSource],
     ["Canada Drives application",(typeof isCanadaDrives==="function"&&isCanadaDrives(it))?it.cdApp:""],
     ["Condition",it.finalRationale&&it.finalRationale.condition&&it.finalRationale.condition.damage]];
+  if(PZ.accOpen==null) PZ.accOpen=document.documentElement.classList.contains("desk");
   host.classList.toggle("pz-open", !!PZ.accOpen);
   host.innerHTML='<button class="pz-acc-head pz-tap" type="button" data-pz="acc" aria-expanded="'+(PZ.accOpen?"true":"false")+'"><h2>Vehicle info</h2>'+I.chev+'</button>'+
     '<div class="pz-acc-body"><div class="pz-acc-inner">'+rows.filter(function(r){return String(r[1]||"").trim()}).map(function(r){return '<div class="pz-irow"><small>'+e(r[0])+'</small><b>'+e(r[1])+'</b></div>'}).join("")+'</div></div>';
+}
+
+function cnt(id){ var n=$(id); var t=n?String(n.textContent||"").trim():""; return /^\d+$/.test(t)?t:"0"; }
+function paintTabs(it){
+  var host=$("pzTabbar"); if(!host) return;
+  var lane=APP.centerLane || (it?centerLaneOf(it):"");
+  var T=[["home","Home",I.home,""],["inbox","Incoming",I.inbox,cnt("centerInboxCount")],["onsite","On-site",I.car,cnt("centerOnsiteCount")],["needsdocs","Needs docs",I.docs,cnt("centerNeedsCount")],["history","History",I.hist,cnt("centerHistCount")],["appraise","Appraise",I.appr,""]];
+  host.innerHTML=T.map(function(t){ return '<button type="button" class="pz-tap'+(t[0]===lane?' pz-on':'')+'" data-pztab="'+t[0]+'">'+t[2]+(t[3]&&t[3]!=="0"?'<i class="pz-tbadge">'+t[3]+'</i>':'')+t[1]+'</button>'; }).join("");
+}
+function onTab(ev){
+  var b=ev.target.closest && ev.target.closest("[data-pztab]"); if(!b) return;
+  var k=b.getAttribute("data-pztab");
+  if(PZ.sheet) closeSheet();
+  if(k==="home"){ var h=$("exitHome"); if(h) h.click(); return; }
+  if(k==="appraise"){ var a=$("startAppraise"); if(a) a.click(); return; }
+  openCenterLane(k);
+}
+function restoreDock(){
+  var dock=$("centerDock");
+  if(dock && PZ.dockHome && PZ.dockHome.parent && dock.parentNode!==PZ.dockHome.parent){
+    var nx=PZ.dockHome.next && PZ.dockHome.next.parentNode===PZ.dockHome.parent ? PZ.dockHome.next : null;
+    PZ.dockHome.parent.insertBefore(dock, nx);
+  }
 }
 
 /* ---------- sheets ---------- */
@@ -17809,8 +17911,16 @@ paintCenterHero=function(){
   try{ var it=item(); if(it && $("pzHero")) paintHero(it); }catch(err){}
   return r;
 };
+var _scaf=ensureCenterDetailScaffold;
+ensureCenterDetailScaffold=function(){
+  restoreDock();
+  return _scaf.apply(this, arguments);
+};
+var _paintLanes=paintCenter;
+paintCenter=function(){ var r=_paintLanes.apply(this, arguments); try{ if($("pzTabbar")) paintTabs(item()); }catch(err){} return r; };
 var _empty=paintCenterDetailEmpty;
 paintCenterDetailEmpty=function(){
+  restoreDock();
   PZ.sheet=""; document.body.classList.remove("pz-sheet-on");
   if($("center")) $("center").classList.remove("pz-on");
   return _empty.apply(this, arguments);
