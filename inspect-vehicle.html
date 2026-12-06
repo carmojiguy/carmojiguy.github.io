@@ -2551,7 +2551,12 @@ html:has(#start.on),body:has(#start.on){background:#12141A!important}
   background:linear-gradient(145deg,#E8F0F7 0%,#F7F8FA 60%,#EBEEF2 100%);
   color:var(--qs-accent)
 }
-#photos #photoRows .thumb{width:100%;height:auto;flex:none;background:transparent;aspect-ratio:16/10;border-radius:8px}
+#photos #photoRows .thumb{position:relative;width:100%;height:auto;flex:none;background:#101614;aspect-ratio:16/10;border-radius:8px;overflow:hidden}
+#photos #photoRows .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px;filter:none}
+#photos #photoRows .web-shot-head{grid-column:1 / -1}
+.shot-progress{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5C6370}
+.guest-pose{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 60%;border-radius:12px;margin:4px 0 12px;background:#101614}
+.cam-roll{display:block;margin-top:10px;padding:0;border:0;background:transparent;color:#d7d7dc;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #photos #photoRows .row b{font-size:13px;font-weight:600}
 #photos #photoRows .row span{font-size:12px;color:var(--qs-ink3)}
 @media (min-width:768px){
@@ -3429,6 +3434,7 @@ html.desk #center.screen.gm3-on:not(.pz-rmin):not(.acq-on):has(#centerSheet.on){
   </div>
   <p class="start-foot"></p>
   <div class="guest-story hide" id="guestStory">
+    <img class="guest-pose" src="pose-qfront.jpg?v=17" alt="Stand about six feet off the front corner, phone at headlight height">
     <p class="login-kicker" id="guestKicker">Your trade-in</p>
     <h1 id="guestHello">Start with your story</h1>
     <p>Tap the button — the mic turns on. Tell us the year, make, model, trim, colour, kilometres, and how it looks and drives. The more we know, the stronger the number.</p>
@@ -4007,6 +4013,7 @@ html.desk #center.screen.gm3-on:not(.pz-rmin):not(.acq-on):has(#centerSheet.on){
     </button>
     <div class="block" id="walkBlock">Walk-around</div>
     <p class="quote" id="walkOrderNote">Go around the vehicle in this order: ¾ front, front, driver side, rear, passenger side, then interior.</p>
+    <p class="shot-progress" id="walkCount">0 of 12 photos</p>
     <div id="webPhotoIntro" class="hide">
       <p class="web-photo-tip" id="webPhotoTip">Start the car and turn the lights on first.</p>
       <details class="web-photo-rules" id="webPhotoRules">
@@ -4165,6 +4172,7 @@ html.desk #center.screen.gm3-on:not(.pz-rmin):not(.acq-on):has(#centerSheet.on){
   <div class="copy">
     <h3 id="camLabel">3/4 Front</h3>
     <p id="camHint">Use the overlay to help frame the picture</p>
+    <button class="cam-roll" type="button" id="camRoll">Use a saved photo</button>
   </div>
   <div class="shut">
     <button type="button" id="camSkip">Skip</button>
@@ -4459,9 +4467,9 @@ const GHOSTS = {
   "rear": "ghosts/rear.png?v=5",
   "tire": "ghosts/tire.png?v=5",
   "door": "ghosts/door.png?v=5",
-  "qrear_pass": "ghosts/qrear.png?v=6",
-  "pass": "ghosts/driver.png?v=6",
-  "qfront_pass": "ghosts/qfront.png?v=6",
+  "qrear_pass": "ghosts/qrear_pass.png?v=7",
+  "pass": "ghosts/pass.png?v=7",
+  "qfront_pass": "ghosts/qfront_pass.png?v=7",
   "roof": "ghosts/roof.svg?v=20261008e",
   "headlight": "ghosts/headlight.svg?v=20261008e",
   "wheel": "ghosts/wheel.svg?v=20261008e",
@@ -4489,7 +4497,20 @@ const GHOSTS = {
   "thirdrow": "ghosts/thirdrow.svg?v=20261008e"
 };
 const ASSET_BASE="https://carmojiguy.github.io/";
-function assetUrl(p){ return (ASSET_BASE||"")+String(p||"").replace(/^\//,""); }
+function assetUrl(p){
+  const rel=String(p||"").replace(/^\//,"");
+  try{
+    if(location && String(location.protocol||"").indexOf("http")===0) return rel;
+  }catch(e){}
+  return (ASSET_BASE||"")+rel;
+}
+function guideFallback(img){
+  if(!img || img.dataset.fell==="1") return;
+  img.dataset.fell="1";
+  const cur=img.getAttribute("src")||"";
+  if(/^https?:\/\//i.test(cur)) img.src=cur.replace(/^https?:\/\/[^/]+\//,"");
+  else if(cur) img.src=(ASSET_BASE||"")+cur.replace(/^\//,"");
+}
 Object.keys(GHOSTS).forEach(function(k){ GHOSTS[k]=assetUrl(GHOSTS[k]); });
 
 const VIEWS = [
@@ -4656,8 +4677,53 @@ function toast(msg){
   clearTimeout(n._t); n._t=setTimeout(()=>n.classList.remove("on"),2200);
 }
 function pic(key){ return (GHOSTS && GHOSTS[key]) || ""; }
+function setGuideImg(img, src){
+  if(!img) return;
+  img.dataset.fell="";
+  img.onerror=function(){ guideFallback(img); };
+  img.src=src||"";
+}
+const SHOT_COACH={
+  qfront:"Stand about 6 feet off the front corner. Phone at headlight height. Wheels straight. Lights on.",
+  front:"Dead centre on the nose. Phone at headlight height. Whole vehicle in frame.",
+  driver:"Square to the driver side, far enough to see both bumpers. Wheels straight.",
+  qrear:"About 6 feet off the rear corner, driver side. Phone at taillight height.",
+  rear:"Dead centre on the tail. Lights on. Plate area clear.",
+  qrear_pass:"About 6 feet off the rear corner, passenger side.",
+  pass:"Square to the passenger side, same distance as the driver side.",
+  qfront_pass:"About 6 feet off the front corner, passenger side.",
+  dash:"From the back seat. Full dash. Engine on if you can.",
+  console:"Centre console and shifter, straight down. Clear the seats.",
+  tire:"Close on the tread of one front tire.",
+  door:"Driver door open. Seat, panel, and sill. Interior lights on. No flash.",
+  roof:"Higher three-quarter so the roof and hood both show.",
+  headlight:"Headlight close-up, lights on.",
+  wheel:"Front driver wheel, straight, full rim in the frame.",
+  taillight:"Taillight close-up, lights on.",
+  badge:"Rear badge and the trim name, tight.",
+  engine:"Hood open. Engine bay fills the frame.",
+  jamb:"Door-jamb sticker. VIN and tire info must be readable.",
+  gauges:"Cluster with the engine on so the kilometres show.",
+  steering:"Steering wheel and the buttons on it.",
+  screen:"Infotainment on. Avoid glare.",
+  backup:"The backup-camera picture on the screen.",
+  climate:"Climate controls and heated-seat buttons.",
+  sunroof:"Sunroof from inside, opened.",
+  headliner:"Headliner and overhead console.",
+  rearseat:"Rear seat from the rear door.",
+  legroom:"Rear legroom from behind the front seat.",
+  passeat:"Front passenger seat from the open passenger door.",
+  cargo:"Trunk or cargo open and empty.",
+  folded:"Cargo area with the seats folded.",
+  keys:"Every key and fob, plus the manuals, on a clean surface."
+};
+function shotCoach(id){
+  if(id==="qrear_drv") id="qrear";
+  if(id==="interior") id="door";
+  return SHOT_COACH[id] || "Line the vehicle up with the green guide. Phone steady. Nobody in the glass.";
+}
 function ghostPic(key){ return (typeof GHOSTS==="object" && GHOSTS[key]) || pic(key); }
-function isPassGhost(key){ return key==="pass" || key==="qfront_pass" || key==="qrear"; }
+function isPassGhost(){ return false; }
 function unitLabel(){ return [APP.year, APP.make, APP.model].filter(Boolean).join(" ") || "Unit"; }
 function why(){
   if(APP.purpose==="website") return "Website";
@@ -7246,7 +7312,7 @@ function applyRole(){
   if($("vinBtns")) $("vinBtns").classList.toggle("hide", false);
   if($("btnType")) $("btnType").classList.toggle("hide", guest);
   if($("docsBlock")) $("docsBlock").classList.toggle("hide", guest);
-  if($("btnStart")) $("btnStart").classList.toggle("hide", guest);
+  if($("btnStart")) $("btnStart").classList.toggle("hide", isWeb());
   if($("webWrap")) $("webWrap").classList.toggle("hide", guest);
   if($("btnWebAi")) $("btnWebAi").classList.toggle("hide", guest);
   if($("verifyGo")) $("verifyGo").textContent = guest ? "Next" : "Continue to pictures";
@@ -8255,7 +8321,7 @@ function collectDraft(){
     app:{
       purpose:APP.purpose, year:APP.year, make:APP.make, model:APP.model, trim:APP.trim,
       color:APP.color, km:APP.km, vin:APP.vin, stock:APP.stock, heard:APP.heard, notes:APP.notes,
-      webcopy:APP.webcopy, photos:APP.photos, damage:APP.damage, closeups:APP.closeups,
+      webcopy:APP.webcopy, photos:APP.photos, thumbs:APP.thumbs||{}, damage:APP.damage, closeups:APP.closeups,
       photoSet:APP.photoSet||"", webExtras:APP.webExtras||[], bodyClass:APP.bodyClass||"",
       damageCap:APP.damageCap, closeupCap:APP.closeupCap, closeupAudio:APP.closeupAudio, dealType:APP.dealType, leadSource:APP.leadSource, cdApp:APP.cdApp, apptId:APP.apptId, apptSeller:APP.apptSeller, lockedFromAirtable:APP.lockedFromAirtable, newApplication:!!APP.newApplication, newAppOpen:!!APP.newAppOpen, deskTeam:APP.deskTeam,
       emails:(typeof loadRecipients==="function"?loadRecipients():APP.emails),
@@ -9974,7 +10040,8 @@ function slimSharedCenterItem(item){
   for(let i=0;i<src.length && photos.length<16;i++){
     const p=src[i]||{};
     let data=typeof p.data==="string"?p.data:"";
-    if(data.length>MAX_THUMB) data="";
+    const thumb=typeof p.thumb==="string"?p.thumb:"";
+    if(data.length>MAX_THUMB) data=(thumb && thumb.length<=MAX_THUMB) ? thumb : "";
     photos.push({title:p.title||"", data:data, name:p.name||"", url:p.url||"", cap:p.cap||""});
   }
   const fin=typeof resolveAppraisalFinal==="function"?resolveAppraisalFinal(item):null;
@@ -12264,7 +12331,7 @@ function clearSnapshot(){
 function applySnapshot(snap){
   if(!snap || !snap.app) return;
   const a=snap.app;
-  ["purpose","year","make","model","trim","color","km","vin","stock","heard","notes","webcopy","photos","damage","closeups","damageCap","closeupCap","closeupAudio","dealType","leadSource","cdApp","apptId","apptSeller","lockedFromAirtable","newApplication","newAppOpen","deskTeam","centerId","role","userName","userEmail","inviteFirst","inviteLast","inviteName","inviteEmail","invitePhone","inviteUnit","inviteStock","requestedBy","requestedByName","docs","photoSet","webExtras","bodyClass"].forEach(function(k){
+  ["purpose","year","make","model","trim","color","km","vin","stock","heard","notes","webcopy","photos","thumbs","damage","closeups","damageCap","closeupCap","closeupAudio","dealType","leadSource","cdApp","apptId","apptSeller","lockedFromAirtable","newApplication","newAppOpen","deskTeam","centerId","role","userName","userEmail","inviteFirst","inviteLast","inviteName","inviteEmail","invitePhone","inviteUnit","inviteStock","requestedBy","requestedByName","docs","photoSet","webExtras","bodyClass"].forEach(function(k){
     if(a[k]!==undefined) APP[k]=a[k];
   });
   if(HOLD_LOCATE_AND_CA && isHeldDealType(APP.dealType)) clearHeldDealSession();
@@ -12923,6 +12990,15 @@ function paintLists(){
     : unitLabel() + (APP.km ? " · " + Number(String(APP.km).replace(/,/g,"")).toLocaleString("en-CA") + " km" : "");
   fillRows($("photoRows"), "photos");
   fillDamageRows();
+  paintWalkCount();
+}
+function paintWalkCount(){
+  const el=$("walkCount");
+  if(!el) return;
+  const ids=useWebShots() ? WEB_SHOTS.map(function(s){ return s.id; }) : VIEWS.map(function(v){ return v[0]; });
+  let n=0;
+  ids.forEach(function(id){ if(APP.photos[id]) n++; });
+  el.textContent=n+" of "+ids.length+" photos";
 }
 
 function fillRows(host, bucket){
@@ -13086,9 +13162,10 @@ function rowEl(label, src, taken, onClick, caption, flip){
   const b=document.createElement("button");
   b.type="button";
   b.className = "row" + (taken ? " shot" : "");
-  const img = src ? '<img src="'+src+'" alt=""'+(flip?' class="flip"':'')+'>' : "";
+  const img = src ? '<img alt=""'+(flip?' class="flip"':'')+'>' : "";
   const sub = caption ? caption : (taken?"Replace photo":"Add photo");
   b.innerHTML = '<div class="thumb">'+img+'</div><div><b>'+label+'</b><span>'+sub+'</span></div>';
+  if(src) setGuideImg(b.querySelector("img"), src);
   b.addEventListener("click", onClick);
   return b;
 }
@@ -13108,7 +13185,7 @@ function openCamera(mode, id){
     g.classList.remove("off");
     g.classList.toggle("tall", isTallGhost(icon));
     g.classList.toggle("flip", isPassGhost(icon));
-    g.src=ghostPic(icon);
+    setGuideImg(g, ghostPic(icon));
     stopDamageMic();
     stopDamageAudio(true);
     APP.dmgArmed=false;
@@ -13117,9 +13194,9 @@ function openCamera(mode, id){
     const ban=$("dmgBanner");
     if(ban){ ban.textContent=""; ban.classList.remove("on"); }
     const nxt=WEB_SHOTS[step+1];
-    if($("camHint")) $("camHint").textContent = nxt
+    if($("camHint")) $("camHint").textContent = shotCoach(id)+" "+(nxt
       ? "Walk-around "+(step+1)+" of "+WEB_SHOTS.length+" — next is "+websiteShotLabel(nxt.id)+"."
-      : "Last shot. Then you’re done.";
+      : "Last shot. Then you’re done.");
     show("camera");
     return;
   }
@@ -13146,9 +13223,9 @@ function openCamera(mode, id){
     g.classList.remove("flip");
   } else {
     g.classList.remove("off");
-    g.classList.toggle("tall", icon==="door");
+    g.classList.toggle("tall", icon==="door" || isTallGhost(icon));
     g.classList.toggle("flip", isPassGhost(icon));
-    g.src = ghostPic(icon);
+    setGuideImg(g, ghostPic(icon));
   }
   stopDamageMic();
   stopDamageAudio(true);
@@ -13163,9 +13240,9 @@ function openCamera(mode, id){
     } else {
       const step=VIEWS.findIndex(function(x){ return x[0]===id; });
       const nxt=step>=0 ? VIEWS[step+1] : null;
-      $("camHint").textContent = nxt
+      $("camHint").textContent = shotCoach(id)+" "+(nxt
         ? "Walk-around "+(step+1)+" of "+VIEWS.length+" — next is "+nxt[1]+"."
-        : "Last walk-around shot. Then you’re done.";
+        : "Last walk-around shot. Then you’re done.");
     }
   }
   show("camera");
@@ -13183,6 +13260,15 @@ function nextEmpty(afterId){
   return null;
 }
 
+function rememberThumb(id, data){
+  if(!id || !data || typeof compressDataUrl!=="function") return;
+  compressDataUrl(data, 640, 0.62).then(function(small){
+    if(!small || small.length>110000) return;
+    APP.thumbs=APP.thumbs||{};
+    APP.thumbs[id]=small;
+    scheduleDraftSave();
+  }).catch(function(){});
+}
 function keepShot(data, audio){
   const cap=(APP.dmgCaption||"").trim();
   audio = audio || APP.dmgAudioHold || null;
@@ -13204,7 +13290,10 @@ function keepShot(data, audio){
       APP.closeupCap.push(cap);
       APP.closeupAudio.push(voice ? {data:voice, mime:voiceMime} : null);
     }
-  } else APP.photos[APP.viewId] = data;
+  } else {
+    APP.photos[APP.viewId] = data;
+    rememberThumb(APP.viewId, data);
+  }
   scheduleDraftSave();
   const f=$("flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
   if(APP.mode==="photos"){
@@ -13520,6 +13609,9 @@ function bindNativeShot(){
   });
 }
 function snap(){
+  const now=Date.now();
+  if(APP._snapAt && now-APP._snapAt<450) return;
+  APP._snapAt=now;
   if(APP.lock) return;
   const talk = APP.mode==="damage" || APP.mode==="close";
   if(talk && !APP.dmgArmed){
@@ -13594,13 +13686,12 @@ function startPreview(videoId){
     toast("Tap the shutter to open the camera.");
     return;
   }
-  const audio=wantAudio ? {echoCancellation:true, noiseSuppression:true, autoGainControl:true, channelCount:1, sampleRate:44100} : false;
+  const audio=wantAudio ? {echoCancellation:true, noiseSuppression:true, autoGainControl:true} : false;
   const tries=[
-    {video:{facingMode:{ideal:"environment"}, aspectRatio:{ideal:1.777}, width:{ideal:1920}, height:{ideal:1080}, frameRate:{ideal:30, min:24}}, audio:audio},
-    {video:{facingMode:{ideal:"environment"}, width:{ideal:1920}, height:{ideal:1080}, frameRate:{ideal:30, min:24}}, audio:audio},
-    {video:{facingMode:{ideal:"environment"}, frameRate:{ideal:30}}, audio:audio},
-    {video:{facingMode:{ideal:"environment"}}, audio:audio},
-    {video:{facingMode:{ideal:"environment"}}, audio:false}
+    {video:{facingMode:{ideal:"environment"}, width:{ideal:1920}, height:{ideal:1080}}, audio:audio},
+    {video:{facingMode:{ideal:"environment"}, width:{ideal:1280}, height:{ideal:720}}, audio:false},
+    {video:{facingMode:{ideal:"environment"}}, audio:false},
+    {video:true, audio:false}
   ];
   (function next(i){
     if(token!==APP.camToken) return;
@@ -16112,7 +16203,7 @@ function capturedFiles(){
     WEB_SHOTS.slice().sort(function(a,b){ return a.pub-b.pub; }).forEach(function(s){
       if(!APP.photos[s.id]) return;
       const n=String(s.pub).padStart(2,"0");
-      out.push({name:n+"-"+s.id+".jpg", data:APP.photos[s.id], title:websiteShotLabel(s.id), kind:"walk", n:s.pub, view:s.id, cap:""});
+      out.push({name:n+"-"+s.id+".jpg", data:APP.photos[s.id], thumb:(APP.thumbs&&APP.thumbs[s.id])||"", title:websiteShotLabel(s.id), kind:"walk", n:s.pub, view:s.id, cap:""});
     });
     (APP.webExtras||[]).forEach(function(src,i){
       out.push({name:"extra-"+String(i+1).padStart(2,"0")+".jpg", data:src, title:"Extra "+(i+1), kind:"extra", n:32+i+1, view:"extra", cap:""});
@@ -16120,7 +16211,7 @@ function capturedFiles(){
   }
   if(!(typeof useWebShots==="function" && useWebShots())) VIEWS.forEach(function(v,i){
     const n=String(i+1).padStart(2,"0");
-    if(APP.photos[v[0]]) out.push({name:n+"-"+v[0]+".jpg", data:APP.photos[v[0]], title:v[1], kind:"walk", n:i+1, view:v[0], cap:""});
+    if(APP.photos[v[0]]) out.push({name:n+"-"+v[0]+".jpg", data:APP.photos[v[0]], thumb:(APP.thumbs&&APP.thumbs[v[0]])||"", title:v[1], kind:"walk", n:i+1, view:v[0], cap:""});
   });
   VIEWS.forEach(function(v,i){
     const n=String(i+1).padStart(2,"0");
@@ -17531,7 +17622,12 @@ if($("thanksDone")) $("thanksDone").onclick = function(){ show("center"); };
 if($("thanksCopyLink")) $("thanksCopyLink").onclick = qsThanksCopyLink;
 if($("thanksShareLink")) $("thanksShareLink").onclick = qsThanksShareLink;
 if($("thanksSendReceipt")) $("thanksSendReceipt").onclick = qsThanksShareLink;
-if($("btnSharePack")) $("btnSharePack").onclick = kickShare;
+if($("btnSharePack")) $("btnSharePack").onclick = function(){
+  if(typeof navigator!=="undefined" && navigator.onLine===false){
+    try{ localStorage.setItem("inspect.sendQueue","1"); }catch(e){}
+  }
+  kickShare();
+};
 if($("extraMailAdd")) $("extraMailAdd").onclick = addExtraRecipient;
 if($("extraMail")) $("extraMail").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); addExtraRecipient(); } });
 if($("viewerX")) $("viewerX").onclick = closeViewer;
@@ -17556,6 +17652,15 @@ if($("btnSavePhotos")) $("btnSavePhotos").onclick = savePhotos;
 
 $("shutter").onclick = snap;
 $("shutter").addEventListener("touchend", function(e){ e.preventDefault(); snap(); }, {passive:false});
+if($("camRoll")) $("camRoll").onclick = function(){ openNativeShot(); };
+window.addEventListener("online", function(){
+  let queued=false;
+  try{ queued=localStorage.getItem("inspect.sendQueue")==="1"; }catch(e){}
+  if(!queued) return;
+  try{ localStorage.removeItem("inspect.sendQueue"); }catch(e){}
+  toast("Back online. Sending the appraisal.");
+  setTimeout(function(){ if(typeof kickShare==="function") kickShare(); }, 400);
+});
 $("camX").addEventListener("click", stopDamageMic);
 $("camSkip").onclick = function(){
   stopDamageMic();

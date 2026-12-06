@@ -1,0 +1,37 @@
+{
+  "name": "G&M Auto Sales",
+  "short_name": "G&M",
+  "description": "G&M Auto Sales staff desk. Appraise a vehicle and run the lot.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F8FA",
+  "theme_color": "#F7F8FA",
+  "icons": [
+    {
+      "src": "/icons/gm-logo-square.png?v=20261008c",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/gm-logo-square.png?v=20261008c",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/gm-logo-square.png?v=20261008c",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/gm-logo-square.png?v=20261008c",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
